@@ -1,7 +1,15 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { crx } from '@crxjs/vite-plugin';
+import tailwindcss from '@tailwindcss/vite';
+import manifest from './src/manifest.json' with { type: 'json' };
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
-})
+  root: 'src',
+  publicDir: '../public',
+  build: {
+    outDir: '../dist',
+    emptyOutDir: true,
+  },
+  plugins: [react(), tailwindcss(), crx({ manifest })],
+});

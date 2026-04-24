@@ -1,3 +1,5 @@
+import { BookmarkBar } from './components/BookmarkBar';
+
 export function App() {
-  return <div>Hello</div>;
+  return <BookmarkBar />;
 }

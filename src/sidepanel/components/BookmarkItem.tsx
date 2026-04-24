@@ -1,3 +1,4 @@
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { getFaviconUrl } from '../lib/favicon';
 
 interface BookmarkItemProps {
@@ -15,13 +16,17 @@ export function BookmarkItem({ node }: BookmarkItemProps) {
   };
 
   return (
-    <button
-      onClick={handleClick}
-      onAuxClick={handleClick}
-      title={node.title || node.url}
-      className="w-10 h-10 flex items-center justify-center rounded-md hover:bg-accent transition-colors"
-    >
-      <img src={getFaviconUrl(node.url!)} alt="" className="w-6 h-6" />
-    </button>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          onClick={handleClick}
+          onAuxClick={handleClick}
+          className="w-10 h-10 flex items-center justify-center rounded-md hover:bg-accent transition-colors"
+        >
+          <img src={getFaviconUrl(node.url!)} alt="" className="w-6 h-6" />
+        </button>
+      </TooltipTrigger>
+      <TooltipContent side="right">{node.title || node.url}</TooltipContent>
+    </Tooltip>
   );
 }
